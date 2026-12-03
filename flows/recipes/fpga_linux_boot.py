@@ -271,7 +271,7 @@ def fpga_linux_boot(
         )
     except ImportError as e:
         report.error_exit(
-            f"pyserial is not installed ({e}, see flows/requirements.txt)", env=True
+            f"pyserial is not installed ({e}, see flows/pyproject.toml)", env=True
         )
     except OSError as e:
         # A refused TCP connection arrives here too: the bridge exposing a

@@ -93,7 +93,7 @@ cd cva6
 # Python 3.12 or later, in a virtual environment. uv downloads the
 # interpreter, whatever the Python of the system (pip3 install --user uv):
 uv venv -p 3.12 .venv && . .venv/bin/activate
-uv pip install -r flows/requirements.txt
+uv sync --project flows --active --frozen
 
 # Initialize submodules
 git submodule update --init --recursive

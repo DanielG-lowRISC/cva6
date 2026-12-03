@@ -42,8 +42,12 @@ jobs:
           python-version: '3.12'
       - name: Install Cook dependencies
         run: |
-          python3 -m pip install -c .github/cook/constraints.txt -r flows/requirements.txt
-          python3 -m pip freeze > ci-results/python-packages.txt
+          # The versions are pinned by flows/uv.lock; --frozen fails instead of
+          # re-resolving when the lock is out of date
+          python3 -m pip install uv
+          uv sync --project flows --frozen
+          echo "$PWD/flows/.venv/bin" >> "$GITHUB_PATH"
+          uv pip freeze --python flows/.venv/bin/python > ci-results/python-packages.txt
       - name: Prepare verification dependencies and submodule patches
         id: dependencies
         run: |

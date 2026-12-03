@@ -67,7 +67,7 @@ def report_html(
         quiet=quiet,
     )
     if jinja2 is None:
-        report.error_exit("jinja2 is not installed (see flows/requirements.txt)")
+        report.error_exit("jinja2 is not installed (see flows/pyproject.toml)")
     out_file = Path.cwd() / REPORTS_DIR / "pipeline_report.html"
 
     # ==========================================================

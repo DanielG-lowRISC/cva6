@@ -206,7 +206,7 @@ both. As for Spyglass, the verdict is a comparison with a baseline, here
 new rule or a higher count. Once a warning is fixed, lower the baseline
 with `./cook.py rtl-lint -t <target> --update-baseline`. slang is the
 binary when it is in the path, else the pyslang module of
-`flows/requirements.txt`.
+`flows/uv.lock`.
 
 Every target is also synthesised by `yosys-synth`, on the generic cells of
 Yosys, once its RTL elaborates: no licence and no PDK, the open-source
@@ -390,7 +390,8 @@ The job creates the Python 3.12 virtual environment of the flows with
 [uv](https://docs.astral.sh/uv/), installed with `pip3 install --user` when
 the image lacks it: uv downloads the interpreter, so the image needs no
 Python 3.12 of its own. The environment is kept in the working directory
-of the runner, and the interpreter and the packages in the cache of uv.
+of the runner and filled with `uv sync` from `flows/uv.lock`; the interpreter
+and the packages stay in the cache of uv.
 
 ### Artifacts
 

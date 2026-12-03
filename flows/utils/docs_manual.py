@@ -1102,7 +1102,7 @@ def _check_prerequisites(docs_dir, target, manuals, formats, sphinx, report):
                 "sphinx-build: Not found\n"
                 "  Install the documentation dependencies and put their entry "
                 "points in the path:\n"
-                "    pip3 install -r flows/requirements.txt\n"
+                "    pip3 install ./flows\n"
                 "  A virtual environment carries them in its bin/, activated "
                 "by VENV_PATH of setenv.sh.",
                 env=True,

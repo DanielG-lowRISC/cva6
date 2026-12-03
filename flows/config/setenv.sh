@@ -57,7 +57,7 @@ export YOSYS_PATH=/yosys_path/oss-cad-suite/bin
 # it. A virtual environment keeps them out of the system packages, with
 # Python 3.12 or later, which uv provides whatever the system one:
 #   uv venv -p 3.12 .venv && . .venv/bin/activate
-#   uv pip install -r flows/requirements.txt
+#   uv sync --project flows --active --frozen
 # This file is shared by every checkout, so the environment is looked for
 # in the current directory rather than named here: source it from the root
 # of the CVA6 repository. Leave VENV_PATH unset to use no virtual

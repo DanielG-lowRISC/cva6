@@ -1,0 +1,40 @@
+[tool.uv]
+package = false
+
+[project]
+name = "cva6-flows"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "black>=26.10.1",
+    "jinja2>=3.1.6",
+    "jsonschema>=4.26.0",
+    "matplotlib>=3.11.2",
+    "packaging>=26.4",
+    "pandas>=3.1.2",
+    "plotly>=7.2.0",
+    "pycryptodome>=4.7.0",
+    "pyelftools>=0.33",
+    "pykwalify>=1.8.0",
+    "pylint>=4.1.5",
+    "pyserial>=3.5",
+    "pyslang>=12.2.0",
+    "pyyaml>=6.0.4",
+    "recommonmark>=0.7.1",
+    "rich>=15.0.0",
+    "scipy>=1.18.1",
+    "sphinx>=3.1.2",
+    "sphinx-rtd-theme>=3.1.0",
+    "tqdm>=4.70.1",
+    "typer>=0.29.3",
+]
+
+# For pip users (`pip install ./flows`): an installable project with no code
+# of its own, so that only its dependencies are installed. uv ignores this
+# (package = false above) and installs the exact versions of uv.lock.
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = []

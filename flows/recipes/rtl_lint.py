@@ -28,7 +28,7 @@ the baseline or whose count increases; a count that decreases passes and is
 reported, so the baseline can be lowered with --update-baseline.
 
 slang is the `slang` binary when it is in PATH, the pyslang module of
-flows/requirements.txt otherwise, so a runner needs nothing installed.
+flows/pyproject.toml otherwise, so a runner needs nothing installed.
 """
 
 from collections import Counter
@@ -243,7 +243,7 @@ def rtl_lint(
     if slang_cmd is None:
         report.error_exit(
             "slang: Not found, neither the binary in PATH nor the pyslang module "
-            "(pip3 install -r flows/requirements.txt)",
+            "(pip3 install ./flows)",
             env=True,
         )
     report.success(f"slang: {slang_version}")

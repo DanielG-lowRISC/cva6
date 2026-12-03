@@ -222,7 +222,7 @@ def self_check(
         except ImportError:
             report.warning(
                 "pyslang: Not found either, rtl-lint cannot run "
-                "(pip3 install -r flows/requirements.txt)"
+                "(pip3 install ./flows)"
             )
 
     # yosys-synth reads the SystemVerilog through the slang plugin, which a

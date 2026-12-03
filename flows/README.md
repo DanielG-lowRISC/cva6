@@ -141,7 +141,7 @@ The Intel/Altera recipes use Quartus instead:
   `asciidoctor-pdf`), installed with its Ruby extensions, see
   [`docs-build`](#docs-build)
 
-Black, pyLint and Sphinx come with `flows/requirements.txt` (see
+Black, pyLint and Sphinx come with the Python environment of the flows (see
 [Python Environment](#python-environment)); `dtc` is a system package and
 AsciiDoctor a set of Ruby gems, see
 [Documentation dependencies](#documentation-dependencies).
@@ -153,7 +153,7 @@ managers, and `./cook.py self-check` reports what is usable:
 
 | What | Needed by | Root |
 |---|---|---|
-| `flows/requirements.txt` (Sphinx) | the user manual | no |
+| `flows/pyproject.toml`, locked by `flows/uv.lock` (Sphinx) | the user manual | no |
 | `asciidoctor`, `asciidoctor-pdf` | every specification | no |
 | `asciidoctor-bibtex`, `-diagram`, `-lists`, `-mathematical` | the RISC-V manuals only | no |
 | `wavedrom-cli`, `bytefield-svg` (npm) | the RISC-V manuals only | no |
@@ -304,7 +304,9 @@ patch: until then, `cook.py` stops with the list of the patches not applied.
 ### Python Environment
 
 **Python 3.12 or later**, which `cook.py` checks before anything else.
-Everything the flows import is listed in `flows/requirements.txt`. The
+Everything the flows import is declared in `flows/pyproject.toml` and pinned in
+`flows/uv.lock`; `pip` reads the same `pyproject.toml` but not the lock, so it
+installs the latest versions. The
 virtual environment does not depend on the Python of the system:
 [uv](https://docs.astral.sh/uv/) downloads the interpreter it is created
 with.
@@ -312,11 +314,15 @@ with.
 ```bash
 pip3 install --user uv     # or any other way of installing uv
 uv venv -p 3.12 .venv && . .venv/bin/activate
-uv pip install -r flows/requirements.txt
+uv sync --project flows --active --frozen
 
-# With a Python 3.12 already installed, the standard tools do the same
+# After editing flows/pyproject.toml, refresh the lock:
+#   uv lock --project flows
+
+# With a Python 3.12 already installed, the standard tools do the same, with
+# the latest version of each package rather than the ones of uv.lock
 python3.12 -m venv .venv && . .venv/bin/activate
-pip3 install -r flows/requirements.txt
+pip3 install ./flows
 ```
 
 `setenv.sh` activates it with the rest of the tools, `VENV_PATH`
@@ -331,8 +337,8 @@ report files (`pyyaml`, `jinja2`), the charts of the reports (`plotly`,
 documentation (`sphinx`, `sphinx-rtd-theme`, `recommonmark`) and the build
 scripts of Zephyr (`pyelftools`, `pykwalify`, `jsonschema`, `packaging`).
 
-The set is what ReadTheDocs installs on its own (`flows/requirements.txt`
-is the `requirements` of its config), so a machine set up for the flows
+The set is what ReadTheDocs installs on its own (`flows/pyproject.toml`, locked
+by `flows/uv.lock`, through the `uv` method of its config), so a machine set up for the flows
 can build the documentation too.
 
 `./cook.py self-check` reports the *executables* it finds, `black`,

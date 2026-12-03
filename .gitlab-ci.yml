@@ -194,7 +194,7 @@ full regression:
     - export PATH=$HOME/.local/bin:$PATH
     - uv venv --allow-existing -p 3.12 .venv
     - . .venv/bin/activate
-    - uv pip install -r flows/requirements.txt
+    - uv sync --project flows --active --frozen
     # Point at the Spike built by the `build spike` job: it lives in a
     # shared directory keyed by the core-v-verif commit, so nothing has to
     # transit through artifacts.

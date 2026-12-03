@@ -38,7 +38,10 @@ sphinx:
   configuration: docs/conf.py
 
 # cook.py loads every recipe at startup, not only docs-build, so the
-# whole flow set (plotly among it) is needed to run it
+# whole flow set (plotly among it) is needed to run it. uv installs it
+# as pinned by flows/uv.lock.
 python:
   install:
-    - requirements: flows/requirements.txt
+    - method: uv
+      command: sync
+      path: flows

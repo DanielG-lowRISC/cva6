@@ -21,17 +21,18 @@ git submodule update --init --recursive
 ## 2. Create the Python environment
 
 `cook.py` needs Python 3.12 or later and the packages of
-`flows/requirements.txt`, in a virtual environment.
+`flows/uv.lock`, in a virtual environment.
 [uv](https://docs.astral.sh/uv/) downloads the interpreter for you:
 
 ```bash
 pip3 install --user uv
 uv venv -p 3.12 .venv && . .venv/bin/activate
-uv pip install -r flows/requirements.txt
+uv sync --project flows --active --frozen
 ```
 
 With a Python 3.12 already installed, `python3.12 -m venv .venv` then
-`pip3 install -r flows/requirements.txt` do the same. Details:
+`pip3 install ./flows` do the same, with the latest version of each package
+rather than the ones of `flows/uv.lock`. Details:
 [Python Environment](../flows/README.md#python-environment).
 
 ## 3. Patch the submodules and clone the test suites

@@ -36,7 +36,7 @@ creates it with an interpreter of its own, whatever the Python of the system:
 ```bash
 pip3 install --user uv
 uv venv -p 3.12 .venv && . .venv/bin/activate
-uv pip install -r flows/requirements.txt
+uv sync --project flows --active --frozen
 ```
 
 **3. Install a RISC-V toolchain**
