@@ -159,6 +159,9 @@ managers, and `./cook.py self-check` reports what is usable:
 | `wavedrom-cli`, `bytefield-svg` (npm) | the RISC-V manuals only | no |
 | cmake, bison, flex, libpango, libgdk-pixbuf, libgtk2 | building `asciidoctor-mathematical` | **yes** |
 
+On Nix, `nix develop` provides all of the table, see
+[Nix development shell](#nix-development-shell-alternative).
+
 Only the last line needs privileges: `asciidoctor-mathematical` compiles a
 native extension. On Debian or Ubuntu the packages are the ones of
 `docs/riscv-isa/riscv-isa-manual/dependencies/apt_packages.txt`:
@@ -344,6 +347,52 @@ can build the documentation too.
 `./cook.py self-check` reports the *executables* it finds, `black`,
 `pylint` and `sphinx-build` among them; a library that is only imported
 is reported by the recipe needing it, when it needs it.
+
+### Nix development shell (alternative)
+
+With [Nix](https://nixos.org/) (flakes enabled), `nix develop` is an
+alternative to the virtual environment above, for the tools and the Python
+environment both. With [direnv](https://direnv.net/), the `.envrc` of the
+repository (`use flake`) enters the shell when you `cd` into it.
+
+The shell provides:
+
+- the Python environment of `flows/uv.lock`, already on `PATH`: there is no
+  virtual environment to create or activate. It is built by
+  [uv2nix](https://github.com/pyproject-nix/uv2nix) (`nix/python.nix`), so it
+  has the exact versions of the lock, as the uv route has;
+- `uv`, to update that lock, and `fusesoc`;
+- Verilator 5.050 (the version of the CI, from
+  [lowrisc-nix](https://github.com/lowRISC/lowrisc-nix)) with the UVM library,
+  Verible, slang, z3 and the other
+  tools of `flake.nix`;
+- the specification toolchain of [Documentation
+  dependencies](#documentation-dependencies): `asciidoctor` and its gems,
+  `wavedrom-cli` and `bytefield-svg` (`nix/docs.nix`), with nothing to
+  install by hand.
+
+What to know:
+
+- Nix only sees the files that `git` tracks: `git add` a new file (or
+  `git add -N`) before the shell can use it.
+- After editing `flows/pyproject.toml`, run `uv lock --project flows`, then
+  re-enter the shell (`direnv reload`). The shell does not run `uv sync`.
+- The gems and npm packages of the specifications are locked in `nix/docs/`.
+  After an update of the `riscv-isa-manual` submodule or of nixpkgs, run
+  `nix/docs/update.sh` (it needs network access) and commit the result.
+  The versions of Ruby and Node are the ones of nixpkgs, not the 3.3 and 20 that
+  `.readthedocs.yaml` pins.
+- The flake lists `x86_64-linux` only. The Python packages come as wheels and
+  the gems are built from source, so another architecture should work after
+  adding it to `systems`, but it is not tested.
+- `setenv.sh` is still the place for the CAD tools (VCS, Questa, ...). It
+  activates a `.venv` only when one exists, so there is nothing to change for
+  the shell's Python. It puts the directories it names (`~/.local/bin`,
+  `VERIBLE_PATH`, `YOSYS_PATH`, ...) in front of `PATH`, where they win over
+  the Nix ones. If one of them hides a tool of the shell (check with
+  `which verible-verilog-format`, `which verilator`), comment out its
+  `export PATH=...` line in your copy of `setenv.sh`; do not leave the
+  variable empty, which puts the current directory in `PATH`.
 
 ### Configuration Files
 

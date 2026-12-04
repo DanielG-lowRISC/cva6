@@ -33,7 +33,9 @@ uv sync --project flows --active --frozen
 With a Python 3.12 already installed, `python3.12 -m venv .venv` then
 `pip3 install ./flows` do the same, with the latest version of each package
 rather than the ones of `flows/uv.lock`. Details:
-[Python Environment](../flows/README.md#python-environment).
+[Python Environment](../flows/README.md#python-environment). On Nix, `nix develop`
+provides the same environment with no virtual environment to create, see
+[Nix development shell](../flows/README.md#nix-development-shell-alternative).
 
 ## 3. Patch the submodules and clone the test suites
 
